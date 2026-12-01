@@ -1,13 +1,10 @@
 import React from "react";
-import { View, TextInput, StyleSheet, Text } from "react-native";
+import { View, TextInput, TextInputProps, StyleSheet, Text } from "react-native";
 import { Colors } from "../constants/colors";
 
-interface InputFieldProps {
+interface InputFieldProps extends TextInputProps {
   label: string;
   placeholder: string;
-  secureTextEntry?: boolean;
-  value?: string;
-  onChangeText?: (text: string) => void;
 }
 
 const InputField: React.FC<InputFieldProps> = ({
@@ -16,6 +13,7 @@ const InputField: React.FC<InputFieldProps> = ({
   secureTextEntry,
   value,
   onChangeText,
+  ...rest
 }) => {
   return (
     <View style={styles.container}>
@@ -27,6 +25,7 @@ const InputField: React.FC<InputFieldProps> = ({
         secureTextEntry={secureTextEntry}
         value={value}
         onChangeText={onChangeText}
+        {...rest}
       />
     </View>
   );
