@@ -40,6 +40,23 @@ jest.mock("../../contexts/SocialContext", () => ({
   }),
 }));
 
+jest.mock("../../contexts/ThemeContext", () => ({
+  useTheme: () => ({
+    theme: "dark",
+    colors: {
+      background: "#0D1B2A",
+      card: "#1B263B",
+      text: "#FFFFFF",
+      textSecondary: "#AAB4BE",
+      border: "#333333",
+      accent: "#FF9900",
+      tabBar: "#0D1B2A",
+      tabBarBorder: "#1B263B",
+    },
+    toggleTheme: jest.fn(),
+  }),
+}));
+
 jest.mock("@react-navigation/native", () => ({
   useNavigation: () => ({
     reset: mockNavigationReset,

@@ -8,7 +8,7 @@ export interface LessonContent {
   question?: string;
   options?: string[];
   correctAnswer?: string;
-  code?: CodeFrame;
+  code?: string | CodeFrame;
   imageUrl?: string;
 }
 
