@@ -1,0 +1,41 @@
+name: Nimbus CI
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - "feat/**"
+      - "chore/**"
+      - "fix/**"
+  pull_request:
+    branches:
+      - main
+      - master
+
+jobs:
+  mobile-checks:
+    name: Mobile TypeCheck & Jest Tests
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: .
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: TypeScript type check
+        run: npx tsc --noEmit
+
+      - name: Run Jest test suite
+        run: npm test -- --watchAll=false --ci

@@ -1,6 +1,17 @@
 import { CodeFrame } from "react-native/Libraries/Core/Devtools/symbolicateStackTrace";
 
-export type LessonContentType = "text" | "quiz" | "code" | "diagram";
+export type LessonContentType =
+  | "text"
+  | "quiz"
+  | "code"
+  | "diagram"
+  | "match_pairs"
+  | "cli_builder";
+
+export interface MatchPair {
+  left: string;
+  right: string;
+}
 
 export interface LessonContent {
   type: LessonContentType;
@@ -8,7 +19,11 @@ export interface LessonContent {
   question?: string;
   options?: string[];
   correctAnswer?: string;
-  code?: CodeFrame;
+  explanation?: string;
+  pairs?: MatchPair[];
+  tokens?: string[];
+  expectedTokens?: string[];
+  code?: string | CodeFrame;
   imageUrl?: string;
 }
 

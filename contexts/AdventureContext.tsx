@@ -110,11 +110,17 @@ export const AdventureProvider = ({ children }: { children: ReactNode }) => {
       // Update user profile with XP, level, adventures, and badges in one call
       const adventuresCompleted = user.adventuresCompleted || [];
       if (!adventuresCompleted.includes(adventureId)) {
+        const adventureBadge = {
+          level: newLevel,
+          name: adventure.badge,
+          receivedAt: new Date().toISOString(),
+          xpEarned,
+        };
         await updateUser({
           xp: newXP,
           level: newLevel,
           adventuresCompleted: [...adventuresCompleted, adventureId],
-          badges: [...user.badges, adventure.badge]
+          badges: [...user.badges, adventureBadge]
         });
       } else {
         // Just update XP and level if adventure was already completed
