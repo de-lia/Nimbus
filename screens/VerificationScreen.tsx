@@ -20,10 +20,14 @@ const VerificationScreen = ({ route, navigation }: any) => {
   const { email } = route.params;
   const [code, setCode] = React.useState("");
   const [loading, setLoading] = React.useState(false);
+  const [errorMsg, setErrorMsg] = React.useState<string | null>(null);
 
   const handleSubmit = async () => {
+    setErrorMsg(null);
     if (!code || code.length !== 6) {
-      Alert.alert("Error", "Please enter a 6-digit verification code");
+      const msg = "Please enter a 6-digit verification code";
+      setErrorMsg(msg);
+      Alert.alert("Error", msg);
       return;
     }
 
@@ -32,7 +36,9 @@ const VerificationScreen = ({ route, navigation }: any) => {
     setLoading(false);
 
     if (!result.success) {
-      Alert.alert("Error", result.error || "Verification failed");
+      const msg = result.error || "Verification failed";
+      setErrorMsg(msg);
+      Alert.alert("Error", msg);
       return;
     }
 
@@ -79,6 +85,13 @@ const VerificationScreen = ({ route, navigation }: any) => {
               maxLength={6}
             />
           </View>
+
+          {/* Inline Error Message (visible on Web & Mobile) */}
+          {errorMsg ? (
+            <Text style={{ color: "#FF4B4B", textAlign: "center", marginBottom: 12, fontWeight: "600" }}>
+              {errorMsg}
+            </Text>
+          ) : null}
 
           {/* Submit Button */}
           {loading ? (
